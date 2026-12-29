@@ -1,0 +1,16 @@
+# Regression gates. Change these here; do not hardcode them in the runner.
+
+# Absolute drop in overall pass rate versus the previous run.
+warning_pass_rate_delta: 0.03
+critical_pass_rate_delta: 0.08
+
+# A case "passes" when the category matches and the judge score is at least this.
+min_summary_score: 3
+
+# Slow-drift: fire even if no single run crossed a per-run threshold.
+drift_window_runs: 7
+drift_pass_rate_floor: 0.90
+
+# Cost / latency guards. These warn; they do not block merge by themselves.
+max_p95_latency_ms: 8000
+max_mean_tokens: 800

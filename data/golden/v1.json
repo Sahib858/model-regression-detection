@@ -1,0 +1,38 @@
+{
+  "version_id": "v1",
+  "created_at": "2026-12-29T00:00:00Z",
+  "cases": [
+    {
+      "id": "bill-001",
+      "input": "Hi, I was billed $49 today even though I cancelled last week. Please reverse the charge.",
+      "expected_category": "billing",
+      "expected_summary": "Customer was charged $49 after cancelling and wants the charge reversed.",
+      "expected_difficulty": "easy",
+      "notes": "Format example. Straightforward billing refund request."
+    },
+    {
+      "id": "tech-001",
+      "input": "The API started returning 500s after this morning's deploy. Our checkout is down.",
+      "expected_category": "technical",
+      "expected_summary": "Customer reports API 500 errors after a deploy that took checkout down.",
+      "expected_difficulty": "easy",
+      "notes": "Format example. Clear production incident."
+    },
+    {
+      "id": "acct-001",
+      "input": "I cannot log in. The reset email never arrives, and I have a demo in 20 minutes.",
+      "expected_category": "account",
+      "expected_summary": "Customer cannot log in because the password reset email is not arriving.",
+      "expected_difficulty": "easy",
+      "notes": "Format example. Access issue with time pressure."
+    },
+    {
+      "id": "gen-001",
+      "input": "Do you offer a nonprofit discount? We are a 12-person education charity.",
+      "expected_category": "general",
+      "expected_summary": "Nonprofit education charity is asking whether a discount is available.",
+      "expected_difficulty": "easy",
+      "notes": "Format example. Sales / pricing question, not a support incident."
+    }
+  ]
+}

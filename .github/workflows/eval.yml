@@ -1,0 +1,40 @@
+name: Model regression eval
+
+on:
+  pull_request:
+    paths:
+      - "prompts/**"
+      - "data/golden/**"
+      - "config/**"
+      - "src/**"
+      - ".github/workflows/eval.yml"
+  workflow_dispatch:
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: pip install -e ".[dev]"
+
+      - name: Unit tests
+        run: pytest -q
+
+      - name: Inspect contracts
+        run: mrd inspect
+
+      # Phase 5: replace the inspect-only job with a full eval.
+      # - run the pipeline against the PR prompt
+      # - generate the HTML report
+      # - comment pass/fail on the PR
+      # - fail the job on critical regressions
+      #
+      # Required secrets:
+      #   OPENAI_API_KEY
+      #   SLACK_WEBHOOK_URL
